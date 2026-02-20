@@ -3,21 +3,21 @@ invalid_tickets = []
 def validate_presence_of_fields(data):
     required_fileds = ["ticket_id", "customer_id", "category", "resolution_minutes", "escalated"]
     for ticket in data:
+        global invalid_tickets
         for field in required_fileds:
             if field not in ticket:
                 invalid_tickets.append(ticket)
                 break
     return invalid_tickets
-invalid_tickets = validate_presence_of_fields(data)
 
 def validate_resolution_minutes(data):
     for ticket in data:
+        global invalid_tickets
         if ticket["resolution_minutes"] is None:
             invalid_tickets.append(ticket)
         elif not isinstance(ticket["resolution_minutes"],int) or ticket["resolution_minutes"]<0:
             invalid_tickets.append(ticket)
     return invalid_tickets
-invalid_tickets+=validate_resolution_minutes(data)
 
 #4
 def average_resolution_time_per_category(data):
@@ -43,6 +43,7 @@ def counts_of_tickets_per_customer(data):
             counts_of_tickets_per_customer[customer_id]=1
         else:
             counts_of_tickets_per_customer[customer_id]+=1
+    return counts_of_tickets_per_customer
 
 def escalation_rate_overall_and_by_category(data):
     overall_esc_count=0
